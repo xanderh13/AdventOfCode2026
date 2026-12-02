@@ -10,9 +10,6 @@ int main (int argc, char *argv[])
   }
 
   FILE *f = fopen(argv[1], "r");
-  long sum = 0;
-  int curr = 0;
-  int diff;
   int count[6] = {0, 0, 0, 0, 0, 0};
   char c;
 
@@ -36,18 +33,12 @@ int main (int argc, char *argv[])
           case 'v':
               ++count[5];
               break;
-          default:
-              diff = 0;
       }
   }
 
-  // some hacky bs in the math below because I noticed no b in the input
-  sum += 6 * count[0]; // red
-  sum += 5 + 6 * (count[5] - 1); // violet
-  // sum += 5 + 6 * (count[4] - 1); // blue
-  sum += 4 + 6 * (count[3] - 1); // green
-  sum += 5 + 6 * (count[2] - 1); // yellow
-  sum += 5 + 6 * (count[1] - 1); // orange
+  long sum = 1; // start at 1 so loop accounts for red too
+  for (int i = 0; i < 6; ++i)
+      sum += 5 + 6 * (count[i] - 1);
 
   printf("%ld\n", sum);
 }
