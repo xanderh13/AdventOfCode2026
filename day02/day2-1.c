@@ -15,7 +15,7 @@ int main (int argc, char *argv[])
   int diff;
   char c;
 
-  while (fscanf(f, "%c", &c) != EOF) {
+  while ((c = fgetc(f)) != EOF) {
       switch (c) {
           case 'r':
               diff = 6 - curr;

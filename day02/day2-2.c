@@ -13,7 +13,7 @@ int main (int argc, char *argv[])
   int count[6] = {0, 0, 0, 0, 0, 0};
   char c;
 
-  while (fscanf(f, "%c", &c) != EOF) {
+  while ((c = fgetc(f)) != EOF) {
       switch (c) {
           case 'r':
               ++count[0];

@@ -15,7 +15,7 @@ int main (int argc, char *argv[])
   char c;
   long pos = ftell(f);
 
-  while (fscanf(f, "%c", &c) != EOF) {
+  while ((c = fgetc(f)) != EOF) {
       if (c != '\n')
           ++len;
       else {

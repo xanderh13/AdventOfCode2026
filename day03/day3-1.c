@@ -13,7 +13,7 @@ int main (int argc, char *argv[])
   int width = 0, height = 0;
   char c;
 
-  while (fscanf(f, "%c", &c) != EOF) {
+  while ((c = fgetc(f)) != EOF) {
       if (c == '\n')
           ++height;
       if (height == 0)
@@ -26,7 +26,7 @@ int main (int argc, char *argv[])
       fprintf(stderr, "calloc() failed\n");
 
   int i = 0;
-  while (fscanf(f, "%c", &c) != EOF) {
+  while ((c = fgetc(f)) != EOF) {
       if (c == '#')
           arr[i] = 1;
       if (c != '\n')
@@ -40,10 +40,8 @@ int main (int argc, char *argv[])
               for (int k = j+1; k < width; ++k) {
                   if (arr[i * width + k]) { // check top-right
                       int l = i+k-j;
-                      if (arr[l * width + k] && arr[l * width + j]) { // check bottom
+                      if (arr[l * width + k] && arr[l * width + j]) // check bottom
                           ++squares;
-                          // printf("(%d, %d)-(%d, %d)\n", i, j, l, k);
-                      }
                   }
               }
           }
